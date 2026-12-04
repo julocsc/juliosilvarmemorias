@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: juliosilvar/juliosilvarmemorias
+  repo: ceblaze02-crypto/pruebajuliomod
   branch: main
   auth_scope: repo
   base_url: https://decap-oauth.vercel.app
