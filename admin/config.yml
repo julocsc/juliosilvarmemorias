@@ -7,13 +7,14 @@ backend:
   auth_endpoint: /api/auth
   client_id: Ov23lijNtXtjHU8X9MyK
 
+# `locale` va en la raíz, no dentro de `backend`.
 locale: 'es'
 
+# Las imágenes subidas desde el CMS se guardan en /images y se publican como /images/...
 media_folder: "images"
 public_folder: "/images"
 
-# Solo se puede editar el contenido de estas dos secciones:
-# fotos (imágenes + descripción) y videos (URL + imagen de portada).
+# Único contenido editable: fotos (imagen + descripción) y videos (URL + portada).
 collections:
   - name: "galeria"
     label: "Álbum de fotos"
@@ -30,8 +31,8 @@ collections:
             fields:
               - { label: "Título", name: "titulo", widget: "string" }
               - { label: "Descripción", name: "descripcion", widget: "text" }
-              - { label: "Imagen miniatura", name: "miniatura", widget: "image" }
-              - { label: "Imagen original", name: "original", widget: "image" }
+              - { label: "Imagen miniatura", name: "miniatura", widget: "image", hint: "Imagen pequeña que aparece en la galería" }
+              - { label: "Imagen original", name: "original", widget: "image", hint: "Imagen que se abre al hacer clic" }
 
   - name: "videos"
     label: "Videos"
@@ -48,5 +49,5 @@ collections:
             fields:
               - { label: "Título", name: "titulo", widget: "string" }
               - { label: "Descripción", name: "descripcion", widget: "text", required: false }
-              - { label: "URL del video (YouTube/Vimeo)", name: "video", widget: "string", hint: "Ej: https://www.youtube.com/watch?v=ID o https://www.youtube.com/embed/ID" }
-              - { label: "Imagen de portada", name: "portada", widget: "image" }
+              - { label: "URL del video (YouTube/Vimeo)", name: "video", widget: "string", hint: "Ej: https://www.youtube.com/watch?v=ID" }
+              - { label: "Imagen de portada", name: "portada", widget: "image", hint: "Imagen que se ve antes de reproducir" }

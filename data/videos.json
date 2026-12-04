@@ -1,0 +1,16 @@
+{
+  "videos": [
+    {
+      "titulo": "Cholo Soy",
+      "descripcion": "",
+      "video": "https://www.youtube.com/embed/ND63IPc2I6I",
+      "portada": "images/video-preview-1-570x320.jpg"
+    },
+    {
+      "titulo": "Nadie es Eterno",
+      "descripcion": "",
+      "video": "https://www.youtube.com/embed/z2i4XAS6x90",
+      "portada": "images/video-preview-2.jpg"
+    }
+  ]
+}
