@@ -6,20 +6,47 @@ backend:
   base_url: https://decap-oauth.vercel.app
   auth_endpoint: /api/auth
   client_id: Ov23lijNtXtjHU8X9MyK
-  locale: 'es'
+
+locale: 'es'
+
 media_folder: "images"
 public_folder: "/images"
 
+# Solo se puede editar el contenido de estas dos secciones:
+# fotos (imágenes + descripción) y videos (URL + imagen de portada).
 collections:
   - name: "galeria"
-    label: "Galería de Fotos"
-    folder: "data/galeria"
-    create: true
-    slug: "{{slug}}"
-    extension: "yaml"
-    format: "yaml"
-    fields:
-      - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Descripción", name: "descripcion", widget: "text" }
-      - { label: "Imagen miniatura", name: "miniatura", widget: "image" }
-      - { label: "Imagen original", name: "original", widget: "image" }
+    label: "Álbum de fotos"
+    files:
+      - name: "fotos"
+        label: "Fotos del álbum"
+        file: "data/galeria.json"
+        format: "json"
+        fields:
+          - label: "Fotos"
+            name: "fotos"
+            widget: "list"
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Descripción", name: "descripcion", widget: "text" }
+              - { label: "Imagen miniatura", name: "miniatura", widget: "image" }
+              - { label: "Imagen original", name: "original", widget: "image" }
+
+  - name: "videos"
+    label: "Videos"
+    files:
+      - name: "videos"
+        label: "Videos y recuerdos"
+        file: "data/videos.json"
+        format: "json"
+        fields:
+          - label: "Videos"
+            name: "videos"
+            widget: "list"
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Descripción", name: "descripcion", widget: "text", required: false }
+              - { label: "URL del video (YouTube/Vimeo)", name: "video", widget: "string", hint: "Ej: https://www.youtube.com/watch?v=ID o https://www.youtube.com/embed/ID" }
+              - { label: "Imagen de portada", name: "portada", widget: "image" }
